@@ -1,58 +1,77 @@
-import pandas as pd
+#import library yang dibutuhkan
+import pandas as pds
+from pathlib import Path
 
-df = pd.read_csv("duolingo_reviews_20250410_214632.csv")
+#membaca data mentah
+df = pds.read_csv(Path("Data") / "duolingo_reviews_20250410_214632.csv")
 
-#print(df.shape)
+print(df.shape)
+print()
 
-#print(df.head())
+print(df.head())
+print()
 
 #cek kesehatan data
 df.info()
-#print(df.isna().sum())
+print()
+
+print(df.isna().sum())
+print()
 
 #cek duplicate
-#print("jumlah data duplicate",df.duplicated().sum())
+print("jumlah data duplicate",df.duplicated().sum())
+print()
 
 #cek id duplicate
-#print("reviewId duplicate", df["reviewId"].duplicated().sum())
+print("reviewId duplicate", df["reviewId"].duplicated().sum())
+print()
 
 #cek rating
-#print(df["score"].value_counts().sort_index())
+print(df["score"].value_counts().sort_index())
+print()
 
 #cek thumbsUp
-#print(df["thumbsUpCount"].describe())
+print(df["thumbsUpCount"].describe())
+print()
 
 #cek tanggal
-#print("Dari ",df["at"].min(),"sampai",df["at"].max())
+print("review dari tanggal ",df["at"].min(),"sampai",df["at"].max())
+print()
 
 #cek kesamaan reviewcreatedver dan appversion
 sama = (df["reviewCreatedVersion"]==df["appVersion"]).sum()
-#print("jumlah data",sama)
+print("Jumlah versi yang sama",sama)
+print()
+
+#cek versi reviewCreatedVersion
+print("versi reviewCreatedVersion", df["reviewCreatedVersion"].nunique())
+print(df["reviewCreatedVersion"].value_counts())
+print()
 
 #cek versi app
-#print("versi app", df["appVersion"].nunique())
-#print(df["appVersion"].value_counts())
-
-#cek isi review
-#print(df["content"].head())
-
-#Pembersihan
-df = df.drop(columns=["userImage","reviewCreatedVersion","replyContent","repliedAt"])
-df["appVersion"]=df["appVersion"].fillna("Tidak diketahui")
-df["userName"]=df["userName"].fillna("Anonim")
-df["at"]=pd.to_datetime(df["at"])
-
-df.info()
-
-#cek hasil pembersihan
-print(df.isna().sum())
-print("jumlah data duplicate",df.duplicated().sum())
-print("reviewId duplicate", df["reviewId"].duplicated().sum())
-print(df["userName"].head())
-print(df["content"].head())
-print(df["score"].value_counts().sort_index())
-print(df["thumbsUpCount"].describe())
-print("Dari ",df["at"].min(),"sampai",df["at"].max())
-print(df["at"].head())
 print("versi app", df["appVersion"].nunique())
 print(df["appVersion"].value_counts())
+print()
+
+#cek isi review
+print(df["content"].head())
+print()
+
+#cek riview ID
+print(df["reviewId"].head())
+print()
+
+#cek username
+print(df["userName"].head())
+print()
+
+#cek userimage
+print(df["userImage"].head())
+print()
+
+#cek reply isi riview
+print(df["replyContent"].head())
+print()
+
+#cek replied at
+print(df["repliedAt"].head())
